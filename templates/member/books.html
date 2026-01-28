@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Books</h2>
+<table border="1" cellpadding="5">
+<tr><th>Title</th><th>Author</th><th>Action</th></tr>
+{% for book in books %}
+<tr>
+    <td>{{ book.title }}</td>
+    <td>{{ book.author }}</td>
+    <td><a href="{{ url_for('member.borrow_book', book_id=book.id) }}">Borrow</a></td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
